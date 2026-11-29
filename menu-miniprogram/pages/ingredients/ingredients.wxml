@@ -45,7 +45,7 @@
 
     <view class="match-list" wx:if="{{matched.length > 0}}">
       <view class="match-item" wx:for="{{matched}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
-        <image class="match-img" src="{{item.image}}" mode="aspectFill" lazy-load />
+        <image class="match-img" src="{{item.image}}" mode="aspectFill" binderror="onImgError" data-list="matched" data-idx="{{index}}" />
         <view class="match-info">
           <view class="match-name">{{item.name}}</view>
           <view class="match-ing">用到：{{item.matchedIng}}</view>

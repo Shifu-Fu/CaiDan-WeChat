@@ -2,7 +2,8 @@ const cloudUtil = require('../../utils/cloud.js')
 const profileSvc = require('../../utils/profile.js')
 const app = getApp()
 
-const STATUS_TEXT = { pending: '待处理', confirmed: '已确认', paid: '已支付', done: '已完成', cancelled: '已取消' }
+const STATUS_TEXT = { pending: '待处理', confirmed: '已确认', paid: '已接单', cooking: '制作中', done: '已完成', cancelled: '已取消' }
+const STATUS_HINT = { paid: '大厨已接单，即将开始制作', cooking: '大厨正在制作中，请稍候', done: '已完成，祝您用餐愉快', cancelled: '订单已取消' }
 
 Page({
   data: {
@@ -114,6 +115,7 @@ Page({
         const d = new Date(o.created_at)
         return Object.assign({}, o, {
           statusText: STATUS_TEXT[o.status] || o.status,
+          statusHint: STATUS_HINT[o.status] || '',
           summary,
           timeText: isNaN(d.getTime()) ? '' : (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'),
           total: Number(o.total).toFixed(0),
@@ -126,12 +128,18 @@ Page({
   },
 
   goRecognize() {
-    wx.navigateTo({ url: '/pages/recognize/recognize' })
+    wx.navigateTo({ url: '/sub/recognize/recognize' })
   },
   goIngredients() {
     wx.switchTab({ url: '/pages/ingredients/ingredients' })
   },
   goAdmin() {
-    wx.navigateTo({ url: '/pages/admin/admin' })
+    wx.navigateTo({ url: '/sub/admin/admin' })
+  },
+  goMessages() {
+    wx.navigateTo({ url: '/sub/messages/messages' })
+  },
+  goFavorites() {
+    wx.navigateTo({ url: '/sub/favorites/favorites' })
   },
 })

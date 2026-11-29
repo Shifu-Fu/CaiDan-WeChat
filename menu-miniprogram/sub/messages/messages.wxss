@@ -1,0 +1,24 @@
+.page { min-height: 100vh; }
+.intro { padding: 32rpx 28rpx 16rpx; }
+.intro-title { font-size: 38rpx; font-weight: 500; color: #222; }
+.intro-desc { font-size: 25rpx; color: #999; margin-top: 8rpx; }
+
+.compose-card { background: #fff; margin: 12rpx 24rpx 20rpx; border-radius: 16rpx; padding: 24rpx; }
+.author-input { background: #f5f6f8; border-radius: 10rpx; padding: 18rpx 20rpx; font-size: 26rpx; margin-bottom: 16rpx; }
+.content-input { width: 100%; background: #f5f6f8; border-radius: 10rpx; padding: 20rpx; font-size: 27rpx; min-height: 140rpx; box-sizing: border-box; }
+.compose-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: 16rpx; gap: 20rpx; }
+.char-count { font-size: 22rpx; color: #bbb; }
+.send-btn { background: #e05a36; color: #fff; font-size: 26rpx; padding: 16rpx 32rpx; border-radius: 24rpx; }
+.send-btn.disabled { background: #ccc; }
+
+.list-head { font-size: 28rpx; color: #333; font-weight: 500; padding: 8rpx 28rpx 16rpx; }
+.count { color: #e05a36; font-size: 24rpx; margin-left: 8rpx; }
+.msg-item { display: flex; align-items: flex-start; background: #fff; margin: 0 24rpx 14rpx; border-radius: 14rpx; padding: 20rpx; }
+.avatar { width: 64rpx; height: 64rpx; border-radius: 50%; background: #fdf0ec; color: #e05a36; display: flex; align-items: center; justify-content: center; font-size: 28rpx; flex: none; }
+.msg-body { flex: 1; margin-left: 18rpx; min-width: 0; }
+.msg-meta { display: flex; align-items: center; gap: 14rpx; }
+.msg-name { font-size: 26rpx; color: #333; font-weight: 500; }
+.msg-time { font-size: 20rpx; color: #aaa; }
+.msg-content { font-size: 27rpx; color: #444; line-height: 1.5; margin-top: 10rpx; word-break: break-all; }
+.msg-del { font-size: 36rpx; color: #ccc; padding: 0 8rpx; line-height: 1; }
+.empty { text-align: center; color: #bbb; font-size: 25rpx; padding: 60rpx 0; }

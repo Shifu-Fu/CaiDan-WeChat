@@ -33,3 +33,6 @@
 .order-time { font-size: 22rpx; color: #aaa; }
 .order-total { font-size: 30rpx; color: #e05a36; font-weight: 500; }
 .state-wrap.small { padding: 60rpx 40rpx; }
+
+.order-extra { font-size: 23rpx; color: #888; background: #f7f8fa; padding: 10rpx 14rpx; border-radius: 8rpx; margin-top: 10rpx; }
+.order-hint { font-size: 24rpx; color: #e05a36; margin-top: 12rpx; }

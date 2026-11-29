@@ -1,0 +1,14 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 80rpx 32rpx 40rpx; box-sizing: border-box; }
+.success-icon { width: 120rpx; height: 120rpx; border-radius: 50%; background: #e05a36; color: #fff; font-size: 64rpx; display: flex; align-items: center; justify-content: center; }
+.success-title { font-size: 40rpx; font-weight: 500; color: #222; margin-top: 32rpx; }
+.success-desc { font-size: 26rpx; color: #999; margin-top: 12rpx; }
+.info-card { width: 100%; background: #fff; border-radius: 16rpx; margin-top: 48rpx; padding: 8rpx 24rpx; box-sizing: border-box; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #f5f5f5; font-size: 27rpx; color: #888; }
+.info-row:last-child { border-bottom: none; }
+.info-val { color: #333; font-weight: 500; }
+.info-val.price { color: #e05a36; font-size: 32rpx; }
+.status-tip { font-size: 24rpx; color: #aaa; margin-top: 32rpx; }
+.btn-row { display: flex; width: 100%; gap: 20rpx; margin-top: 48rpx; }
+.btn { flex: 1; text-align: center; padding: 26rpx 0; border-radius: 44rpx; font-size: 28rpx; }
+.btn.secondary { background: #f2f3f5; color: #666; }
+.btn.primary { background: #e05a36; color: #fff; }

@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="intro">
+    <view class="intro-title">我的收藏</view>
+    <view class="intro-desc">收藏的菜点这里快速找到</view>
+  </view>
+
+  <view wx:if="{{list.length > 0}}">
+    <view class="fav-card" wx:for="{{list}}" wx:key="id" data-id="{{item.dishId}}" bindtap="goDetail">
+      <view class="fav-icon">★</view>
+      <view class="fav-body">
+        <view class="fav-name">{{item.dishName}}</view>
+        <view class="fav-hint">点击查看详情并点菜</view>
+      </view>
+      <view class="fav-del" data-id="{{item.id}}" data-key="{{item.dishId}}" catchtap="removeFav">×</view>
+    </view>
+  </view>
+  <view wx:else class="empty">
+    <text class="empty-icon">☆</text>
+    <text class="empty-title">还没有收藏</text>
+    <text class="empty-desc">在菜品详情页点「收藏」就能加进来</text>
+  </view>
+</view>

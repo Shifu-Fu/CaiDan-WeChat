@@ -4,12 +4,33 @@
     "pages/ingredients/ingredients",
     "pages/recommend/recommend",
     "pages/cart/cart",
-    "pages/profile/profile",
-    "pages/recognize/recognize",
-    "pages/detail/detail",
-    "pages/admin/admin",
-    "pages/ranking/ranking"
+    "pages/profile/profile"
   ],
+  "subPackages": [
+    {
+      "root": "sub",
+      "name": "sub",
+      "pages": [
+        "detail/detail",
+        "recognize/recognize",
+        "admin/admin",
+        "ranking/ranking",
+        "messages/messages",
+        "favorites/favorites",
+        "order-success/order-success"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/menu/menu": {
+      "network": "all",
+      "packages": ["sub"]
+    },
+    "pages/profile/profile": {
+      "network": "all",
+      "packages": ["sub"]
+    }
+  },
   "window": {
     "navigationBarTitleText": "家常菜点单",
     "navigationBarBackgroundColor": "#ffffff",

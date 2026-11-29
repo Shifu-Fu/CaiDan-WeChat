@@ -1,0 +1,14 @@
+.page { min-height: 100vh; }
+.intro { padding: 32rpx 28rpx 16rpx; }
+.intro-title { font-size: 38rpx; font-weight: 500; color: #222; }
+.intro-desc { font-size: 25rpx; color: #999; margin-top: 8rpx; }
+.fav-card { display: flex; align-items: center; background: #fff; margin: 0 24rpx 14rpx; border-radius: 14rpx; padding: 24rpx; }
+.fav-icon { color: #e05a36; font-size: 40rpx; margin-right: 20rpx; }
+.fav-body { flex: 1; min-width: 0; }
+.fav-name { font-size: 29rpx; color: #222; }
+.fav-hint { font-size: 22rpx; color: #aaa; margin-top: 8rpx; }
+.fav-del { font-size: 38rpx; color: #ccc; padding: 0 8rpx; }
+.empty { display: flex; flex-direction: column; align-items: center; padding: 120rpx 40rpx; }
+.empty-icon { font-size: 90rpx; color: #ddd; }
+.empty-title { font-size: 30rpx; color: #666; margin-top: 20rpx; }
+.empty-desc { font-size: 24rpx; color: #aaa; margin-top: 12rpx; text-align: center; }

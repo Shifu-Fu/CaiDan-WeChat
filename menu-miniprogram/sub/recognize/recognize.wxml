@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="intro">
+    <view class="intro-title">添加菜品到菜单</view>
+    <view class="intro-desc">上传菜品照片，可手动填写或让 AI 帮忙识别</view>
+  </view>
+
+  <!-- 模式切换 -->
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode==='manual'?'active':''}}" data-mode="manual" bindtap="onMode">✍️ 手动填写</view>
+    <view class="mode-tab {{mode==='ai'?'active':''}}" data-mode="ai" bindtap="onMode">🤖 AI 识别</view>
+  </view>
+
+  <!-- 上传区 -->
+  <view class="upload-box" bindtap="chooseImage" wx:if="{{!imagePath}}">
+    <view class="upload-icon">＋</view>
+    <view class="upload-title">点击上传菜品图片</view>
+    <view class="upload-desc">建议一菜一图</view>
+  </view>
+
+  <view class="preview-box" wx:else>
+    <image class="preview-img" src="{{imagePath}}" mode="aspectFit" />
+    <view class="preview-actions">
+      <view class="re-choose" bindtap="chooseImage">重新选择</view>
+    </view>
+  </view>
+
+  <!-- AI 模式：识别按钮 -->
+  <view wx:if="{{imagePath && mode==='ai' && !result}}" class="recognize-btn {{loading?'disabled':''}}" bindtap="recognize">
+    {{loading ? '识别中…' : '开始识别'}}
+  </view>
+
+  <!-- 加载 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="spinner"></view>
+    <text class="loading-text">正在分析图片…</text>
+  </view>
+
+  <!-- 表单：手动模式有图即显示；AI 模式识别出结果后显示 -->
+  <view wx:if="{{(mode==='manual' && imagePath) || (mode==='ai' && result && !loading)}}" class="result-card">
+    <view class="result-head">
+      <text class="result-badge">{{mode==='manual'?'填写菜品信息':'识别结果'}}</text>
+      <text wx:if="{{result && result.confidenceText}}" class="result-conf">{{result.confidenceText}}</text>
+    </view>
+    <view class="field">
+      <view class="field-label">菜名</view>
+      <input class="field-input" value="{{result.name}}" bindinput="onNameInput" placeholder="输入菜名" />
+    </view>
+    <view class="field">
+      <view class="field-label">主要食材</view>
+      <input class="field-input" value="{{result.ingredients}}" bindinput="onIngInput" placeholder="如：鸡蛋、西红柿" />
+    </view>
+    <view class="field">
+      <view class="field-label">分类</view>
+      <input class="field-input" value="{{result.category}}" bindinput="onCatInput" placeholder="如：热菜" />
+    </view>
+    <view class="field">
+      <view class="field-label">价格（元）</view>
+      <input class="field-input" type="number" value="{{result.price}}" bindinput="onPriceInput" placeholder="如：28" />
+    </view>
+    <view class="result-note">发布后会出现在点菜菜单里，所有人可见。</view>
+    <view class="save-btn" bindtap="saveDish">发布到点菜菜单</view>
+  </view>
+
+  <view wx:if="{{errorMsg}}" class="error-tip">{{errorMsg}}</view>
+
+  <!-- 说明 -->
+  <view class="tips-card">
+    <view class="tips-title">关于这个功能</view>
+    <view class="tips-text">• 手动填写最快最稳，推荐直接用</view>
+    <view class="tips-text">• AI 识别可自动填菜名食材，但较慢、偶尔失败</view>
+    <view class="tips-text">• 整桌合照自动拆分每道菜，目前还做不到稳定全自动</view>
+  </view>
+</view>

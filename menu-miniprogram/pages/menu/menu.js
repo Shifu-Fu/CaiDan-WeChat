@@ -1,8 +1,10 @@
 const dishesUtil = require('../../utils/dishes.js')
 const cloudUtil = require('../../utils/cloud.js')
 const cart = require('../../utils/cart.js')
+const imgFallback = require('../../utils/img-fallback.js')
 
 Page({
+  onImgError: imgFallback.onImgError,
   data: {
     keyword: '',
     categories: ['全部', '热菜', '主食', '凉菜', '汤羹', '水果', '饮品', '点心'],
@@ -87,6 +89,10 @@ Page({
   onPlus(e) {
     const id = e.currentTarget.dataset.id
     const dish = this.allDishes.find((d) => d.id === id)
+    if (!dish || dish.soldOut) {
+      wx.showToast({ title: '这道菜今日售罄', icon: 'none' })
+      return
+    }
     cart.add(dish, 1)
     this.refreshCartQty()
     wx.vibrateShort({ type: 'light' })
@@ -100,7 +106,7 @@ Page({
 
   onDishTap(e) {
     const id = e.currentTarget.dataset.id
-    wx.navigateTo({ url: '/pages/detail/detail?id=' + id })
+    wx.navigateTo({ url: '/sub/detail/detail?id=' + id })
   },
 
   goCart() {
@@ -108,8 +114,24 @@ Page({
   },
 
   goRanking() {
-    wx.navigateTo({ url: '/pages/ranking/ranking' })
+    wx.navigateTo({ url: '/sub/ranking/ranking' })
   },
 
   noop() {},
+
+  // 分享给好友
+  onShareAppMessage() {
+    return {
+      title: '家常菜点单 · 192道菜随时点',
+      path: '/pages/menu/menu',
+      imageUrl: '/assets/images/app-logo.jpg',
+    }
+  },
+  onShareTimeline() {
+    return {
+      title: '家常菜点单 · 192道菜随时点',
+      query: '',
+      imageUrl: '/assets/images/app-logo.jpg',
+    }
+  },
 })

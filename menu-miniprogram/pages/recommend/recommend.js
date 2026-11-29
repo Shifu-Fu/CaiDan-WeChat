@@ -1,9 +1,11 @@
 const cloudUtil = require('../../utils/cloud.js')
 const dishesData = require('../../data/dishes.js')
 const cart = require('../../utils/cart.js')
+const imgFallback = require('../../utils/img-fallback.js')
 const app = getApp()
 
 Page({
+  onImgError: imgFallback.onImgError,
   data: {
     question: '',
     presets: [
@@ -18,6 +20,9 @@ Page({
     resultText: '',
     recommended: [],
     errorMsg: '',
+  },
+
+  onLoad() {
   },
 
   onInput(e) {
@@ -117,6 +122,6 @@ Page({
   },
 
   goDetail(e) {
-    wx.navigateTo({ url: '/pages/detail/detail?id=' + e.currentTarget.dataset.id })
+    wx.navigateTo({ url: '/sub/detail/detail?id=' + e.currentTarget.dataset.id })
   },
 })

@@ -1,13 +1,17 @@
 <view class="page">
   <block wx:if="{{items.length > 0}}">
     <view class="table-row">
-      <text class="table-label">桌号 / 备注</text>
-      <input class="table-input" placeholder="选填，如「3号桌」「少辣」" value="{{tableNo}}" bindinput="onTableInput" />
+      <text class="table-label">桌号</text>
+      <input class="table-input" placeholder="选填，如「3号桌」" value="{{tableNo}}" bindinput="onTableInput" />
+    </view>
+    <view class="table-row">
+      <text class="table-label">备注</text>
+      <input class="table-input" placeholder="选填，如「少辣、不要香菜」" value="{{remark}}" bindinput="onRemarkInput" />
     </view>
 
     <view class="cart-list">
       <view class="cart-item" wx:for="{{items}}" wx:key="id">
-        <image class="cart-img" src="{{item.image}}" mode="aspectFill" />
+        <image class="cart-img" src="{{item.image}}" mode="aspectFill" binderror="onImgError" data-list="items" data-idx="{{index}}" />
         <view class="cart-info">
           <view class="cart-name">{{item.name}}</view>
           <view class="cart-price"><text class="dec">¥</text>{{item.price}}</view>

@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="intro">
+    <view class="intro-title">给大厨留言</view>
+    <view class="intro-desc">菜品建议、想吃的菜、或者想说的话，都可以告诉大厨</view>
+  </view>
+
+  <!-- 发表留言 -->
+  <view class="compose-card">
+    <input class="author-input" value="{{author}}" bindinput="onAuthorInput" placeholder="你的称呼（选填）" />
+    <textarea class="content-input" value="{{text}}" bindinput="onTextInput" placeholder="写点什么给大厨…" maxlength="300" auto-height />
+    <view class="compose-foot">
+      <text class="char-count">{{text.length}}/300</text>
+      <view class="send-btn {{sending?'disabled':''}}" bindtap="submit">{{sending?'发送中…':'发送留言'}}</view>
+    </view>
+  </view>
+
+  <!-- 留言列表 -->
+  <view class="list-head">全部留言 <text class="count">{{messages.length}}</text></view>
+  <view wx:if="{{messages.length > 0}}">
+    <view class="msg-item" wx:for="{{messages}}" wx:key="id">
+      <view class="avatar">{{item.authorAvatar}}</view>
+      <view class="msg-body">
+        <view class="msg-meta">
+          <text class="msg-name">{{item.author}}</text>
+          <text class="msg-time">{{item.timeText}}</text>
+        </view>
+        <view class="msg-content">{{item.content}}</view>
+      </view>
+      <view class="msg-del" data-id="{{item.id}}" bindtap="deleteMsg">×</view>
+    </view>
+  </view>
+  <view wx:else class="empty">还没有留言，来说第一句吧</view>
+</view>

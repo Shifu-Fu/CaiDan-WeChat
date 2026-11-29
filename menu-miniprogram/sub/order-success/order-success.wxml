@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="success-icon">✓</view>
+  <view class="success-title">下单成功</view>
+  <view class="success-desc">大厨已收到，请耐心等待</view>
+
+  <view class="info-card">
+    <view class="info-row"><text>订单号</text><text class="info-val">#{{orderId}}</text></view>
+    <view class="info-row" wx:if="{{tableNo}}"><text>桌号/备注</text><text class="info-val">{{tableNo}}</text></view>
+    <view class="info-row"><text>菜品</text><text class="info-val">{{dishCount}} 道</text></view>
+    <view class="info-row"><text>合计</text><text class="info-val price">¥{{total}}</text></view>
+    <view class="info-row"><text>预计出餐</text><text class="info-val">约 20 分钟</text></view>
+  </view>
+
+  <view class="status-tip">可在「我的 → 我的订单」查看进度</view>
+
+  <view class="btn-row">
+    <view class="btn secondary" bindtap="goOrders">查看订单</view>
+    <view class="btn primary" bindtap="goMenu">继续点菜</view>
+  </view>
+</view>

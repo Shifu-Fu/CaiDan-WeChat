@@ -1,10 +1,12 @@
 const dishesUtil = require('../../utils/dishes.js')
 const ingredients = require('../../data/ingredients.js')
 const cart = require('../../utils/cart.js')
+const imgFallback = require('../../utils/img-fallback.js')
 
 const COLLAPSE_COUNT = 12  // 折叠时显示前3排（每行约4个）
 
 Page({
+  onImgError: imgFallback.onImgError,
   data: {
     keyword: '',
     selected: [],
@@ -116,6 +118,6 @@ Page({
   },
 
   goDetail(e) {
-    wx.navigateTo({ url: '/pages/detail/detail?id=' + e.currentTarget.dataset.id })
+    wx.navigateTo({ url: '/sub/detail/detail?id=' + e.currentTarget.dataset.id })
   },
 })

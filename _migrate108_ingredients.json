@@ -1,0 +1,434 @@
+[
+ {
+  "name": "关东煮",
+  "ingredients": "鱼丸、萝卜、海带"
+ },
+ {
+  "name": "冬瓜丸子汤",
+  "ingredients": "冬瓜、丸子"
+ },
+ {
+  "name": "冬笋炒肉",
+  "ingredients": "竹笋"
+ },
+ {
+  "name": "冰虾",
+  "ingredients": "虾"
+ },
+ {
+  "name": "卤蛋",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "口水鸡",
+  "ingredients": "鸡肉"
+ },
+ {
+  "name": "可乐鸡翅",
+  "ingredients": "鸡翅"
+ },
+ {
+  "name": "咖喱虾",
+  "ingredients": "虾"
+ },
+ {
+  "name": "土豆豆角炖排骨",
+  "ingredients": "土豆、排骨、豆角"
+ },
+ {
+  "name": "大头菜炒肉丝",
+  "ingredients": "大头菜"
+ },
+ {
+  "name": "家常炒面",
+  "ingredients": "面条、肉丝、青菜"
+ },
+ {
+  "name": "小米糕",
+  "ingredients": "小米、面粉"
+ },
+ {
+  "name": "小萝卜蘸酱",
+  "ingredients": "萝卜"
+ },
+ {
+  "name": "尖椒干豆腐",
+  "ingredients": "尖椒、干豆腐、豆腐"
+ },
+ {
+  "name": "手擀面",
+  "ingredients": "面粉"
+ },
+ {
+  "name": "披萨",
+  "ingredients": "面粉、芝士、火腿"
+ },
+ {
+  "name": "排骨汤面",
+  "ingredients": "排骨"
+ },
+ {
+  "name": "排骨炒面",
+  "ingredients": "排骨"
+ },
+ {
+  "name": "杨桃",
+  "ingredients": "杨桃"
+ },
+ {
+  "name": "水煮肉片",
+  "ingredients": "猪肉、豆芽"
+ },
+ {
+  "name": "水煮黄蚬子",
+  "ingredients": "黄蚬子"
+ },
+ {
+  "name": "油炸大虾",
+  "ingredients": "虾"
+ },
+ {
+  "name": "油炸小河虾",
+  "ingredients": "虾"
+ },
+ {
+  "name": "油炸小黄鱼",
+  "ingredients": "鱼肉"
+ },
+ {
+  "name": "油炸花生米",
+  "ingredients": "花生米"
+ },
+ {
+  "name": "洋葱炒鸡蛋",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "火锅丸子",
+  "ingredients": "鱼丸、肉丸"
+ },
+ {
+  "name": "炸红薯条",
+  "ingredients": "红薯"
+ },
+ {
+  "name": "炸骨肉相连",
+  "ingredients": "鸡肉"
+ },
+ {
+  "name": "炸鸡薯条拼盘",
+  "ingredients": "鸡肉、土豆"
+ },
+ {
+  "name": "烤鸡",
+  "ingredients": "鸡肉"
+ },
+ {
+  "name": "烤鸡架",
+  "ingredients": "鸡架"
+ },
+ {
+  "name": "烧麦",
+  "ingredients": "面粉、糯米、肉"
+ },
+ {
+  "name": "煎培根",
+  "ingredients": "培根"
+ },
+ {
+  "name": "煎鸡蛋",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "牛排煎蛋",
+  "ingredients": "牛肉、鸡蛋"
+ },
+ {
+  "name": "猪头肉",
+  "ingredients": "猪肉"
+ },
+ {
+  "name": "玉米豆角炖排骨",
+  "ingredients": "排骨、豆角"
+ },
+ {
+  "name": "生日蛋糕",
+  "ingredients": "面粉、鸡蛋、奶油"
+ },
+ {
+  "name": "生菜沙拉",
+  "ingredients": "生菜"
+ },
+ {
+  "name": "番茄土豆炖牛肉",
+  "ingredients": "土豆、番茄、牛肉"
+ },
+ {
+  "name": "番茄土豆香肠炖虾",
+  "ingredients": "土豆、番茄、虾"
+ },
+ {
+  "name": "番茄意面",
+  "ingredients": "番茄"
+ },
+ {
+  "name": "番茄生菜沙拉",
+  "ingredients": "番茄、生菜"
+ },
+ {
+  "name": "番茄蛋花汤",
+  "ingredients": "番茄"
+ },
+ {
+  "name": "白菜木耳炒胡萝卜",
+  "ingredients": "白菜、胡萝卜、萝卜"
+ },
+ {
+  "name": "糖醋排骨",
+  "ingredients": "排骨"
+ },
+ {
+  "name": "红烧牛肉面",
+  "ingredients": "牛肉"
+ },
+ {
+  "name": "红烧籽兔",
+  "ingredients": "兔肉"
+ },
+ {
+  "name": "红烧肘子",
+  "ingredients": "猪肘"
+ },
+ {
+  "name": "红烧鸡翅",
+  "ingredients": "鸡翅"
+ },
+ {
+  "name": "红糖开花馒头",
+  "ingredients": "面粉、红糖"
+ },
+ {
+  "name": "耗油空心菜",
+  "ingredients": "空心菜"
+ },
+ {
+  "name": "肉丝炒面",
+  "ingredients": "面条、肉丝"
+ },
+ {
+  "name": "肥牛卷",
+  "ingredients": "牛肉"
+ },
+ {
+  "name": "芝士焗饭.",
+  "ingredients": "米饭、芝士"
+ },
+ {
+  "name": "芝士焗饭",
+  "ingredients": "米饭、芝士"
+ },
+ {
+  "name": "芦笋炒腊肉",
+  "ingredients": "腊肉、竹笋"
+ },
+ {
+  "name": "芹菜炒牛肉",
+  "ingredients": "牛肉、芹菜"
+ },
+ {
+  "name": "芹菜牛肉土豆条",
+  "ingredients": "土豆、牛肉、芹菜"
+ },
+ {
+  "name": "芹菜金钱蛋",
+  "ingredients": "芹菜"
+ },
+ {
+  "name": "荷兰豆炒腊肠",
+  "ingredients": "荷兰豆、腊肠"
+ },
+ {
+  "name": "菜花炒肉",
+  "ingredients": "菜花"
+ },
+ {
+  "name": "蒜苗炒腊肠",
+  "ingredients": "蒜苗、腊肠"
+ },
+ {
+  "name": "蒜苗炒鸡蛋",
+  "ingredients": "鸡蛋、蒜苗"
+ },
+ {
+  "name": "蒜蓉小龙虾",
+  "ingredients": "虾"
+ },
+ {
+  "name": "蒜蓉炒油麦菜",
+  "ingredients": "油麦菜"
+ },
+ {
+  "name": "蔬菜沙拉",
+  "ingredients": "生菜、黄瓜、番茄"
+ },
+ {
+  "name": "虫草花炒鸡蛋",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "虾米蒸蛋羹",
+  "ingredients": "虾"
+ },
+ {
+  "name": "蛋炒饭",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "西兰花炒虾仁",
+  "ingredients": "虾仁、虾、西兰花"
+ },
+ {
+  "name": "西红柿炒鸡蛋",
+  "ingredients": "西红柿、鸡蛋"
+ },
+ {
+  "name": "西红柿生菜沙拉",
+  "ingredients": "西红柿、生菜"
+ },
+ {
+  "name": "西芹炒腰果",
+  "ingredients": "西芹"
+ },
+ {
+  "name": "角瓜炒鸡蛋",
+  "ingredients": "鸡蛋、角瓜"
+ },
+ {
+  "name": "豆豉鲮鱼油麦菜",
+  "ingredients": "油麦菜"
+ },
+ {
+  "name": "辣白菜五花肉",
+  "ingredients": "五花肉、白菜"
+ },
+ {
+  "name": "部队火锅",
+  "ingredients": "火腿、泡菜、年糕"
+ },
+ {
+  "name": "酱牛肉",
+  "ingredients": "牛肉"
+ },
+ {
+  "name": "酸菜火锅",
+  "ingredients": "酸菜、五花肉"
+ },
+ {
+  "name": "酸菜粉丝炒肉丝",
+  "ingredients": "酸菜、粉丝"
+ },
+ {
+  "name": "酸菜鱼",
+  "ingredients": "酸菜"
+ },
+ {
+  "name": "金钱蛋",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "银耳红枣汤",
+  "ingredients": "银耳、红枣"
+ },
+ {
+  "name": "青椒土豆炒虾",
+  "ingredients": "土豆、虾、青椒"
+ },
+ {
+  "name": "青红椒炒肉",
+  "ingredients": "青椒、红椒、猪肉"
+ },
+ {
+  "name": "青菜蛋花汤",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "青菜鸡蛋面",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "面包诱惑",
+  "ingredients": "面包、冰淇淋"
+ },
+ {
+  "name": "韭菜炒香干",
+  "ingredients": "韭菜"
+ },
+ {
+  "name": "韭菜炒鸡蛋",
+  "ingredients": "鸡蛋、韭菜"
+ },
+ {
+  "name": "韭菜鸡蛋饼",
+  "ingredients": "鸡蛋、韭菜"
+ },
+ {
+  "name": "饺子",
+  "ingredients": "面粉、猪肉、白菜"
+ },
+ {
+  "name": "香煎三文鱼",
+  "ingredients": "三文鱼"
+ },
+ {
+  "name": "香煎鱼排",
+  "ingredients": "鱼肉"
+ },
+ {
+  "name": "香煎龙利鱼",
+  "ingredients": "龙利鱼"
+ },
+ {
+  "name": "香菇鸡块",
+  "ingredients": "鸡肉、香菇"
+ },
+ {
+  "name": "鱼香肉丝",
+  "ingredients": "鱼肉"
+ },
+ {
+  "name": "鸡蛋酱",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "鸡蛋饼",
+  "ingredients": "鸡蛋"
+ },
+ {
+  "name": "麻辣小龙虾",
+  "ingredients": "虾"
+ },
+ {
+  "name": "黄桃罐头",
+  "ingredients": "黄桃"
+ },
+ {
+  "name": "黄瓜干豆腐",
+  "ingredients": "黄瓜、干豆腐、豆腐"
+ },
+ {
+  "name": "黄瓜拌牛肉",
+  "ingredients": "牛肉、黄瓜"
+ },
+ {
+  "name": "黄瓜鸡蛋拌拉皮 .",
+  "ingredients": "鸡蛋、黄瓜"
+ },
+ {
+  "name": "黄瓜鸡蛋拌拉皮",
+  "ingredients": "鸡蛋、黄瓜"
+ },
+ {
+  "name": "龙虾面",
+  "ingredients": "虾"
+ }
+]

@@ -42,10 +42,11 @@ async function getAllDishes(cloud) {
 
   // 本地菜，应用覆盖
   let list = localDishes.map((d) => {
-    let item = Object.assign({}, d, { source: 'local' })
+    let item = Object.assign({}, d, { source: 'local', soldOut: false })
     const ov = overrides[d.id]
     if (ov) {
       item = Object.assign({}, item, {
+        soldOut: ov.sold_out === true,
         name: ov.name != null ? ov.name : item.name,
         ingredients: ov.ingredients ? splitIngredients(ov.ingredients) : item.ingredients,
         category: ov.category || item.category,
@@ -98,6 +99,7 @@ async function getAllDishes(cloud) {
             cloudId: c.id,
             imagePath: imgPath,
             imageData: c.image_data || '',
+            soldOut: c.sold_out === true,
           }
           d.dishKey = dishKeyOf(d)
           return d

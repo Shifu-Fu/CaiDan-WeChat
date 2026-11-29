@@ -1,13 +1,16 @@
 const cart = require('../../utils/cart.js')
 const profileSvc = require('../../utils/profile.js')
+const imgFallback = require('../../utils/img-fallback.js')
 const app = getApp()
 
 Page({
+  onImgError: imgFallback.onImgError,
   data: {
     items: [],
     subtotal: '0',
     count: 0,
     tableNo: '',
+    remark: '',
     submitting: false,
   },
 
@@ -26,6 +29,9 @@ Page({
 
   onTableInput(e) {
     this.setData({ tableNo: e.detail.value })
+  },
+  onRemarkInput(e) {
+    this.setData({ remark: e.detail.value })
   },
 
   onPlus(e) {
@@ -103,22 +109,27 @@ Page({
           customer = { nickName: c.nickName || '', avatarData: c.avatarData || '' }
         }
       } catch (e) {}
-      const { error } = await cloud.database.from('orders').insert({
+      const { data: inserted, error } = await cloud.database.from('orders').insert({
         table_no: this.data.tableNo || '',
         items: items.map((x) => ({ id: x.id, name: x.name, price: x.price, qty: x.qty })),
         total: total,
         status: 'paid',
-        remark: '',
+        remark: this.data.remark || '',
         customer_name: customer.nickName || '匿名顾客',
         customer_avatar: customer.avatarData || '',   // base64 data URL，兼容旧字段
         customer_avatar_data: customer.avatarData || '',
-      })
+      }).select('id')
       if (error) throw new Error(error.message)
 
+      const orderId = inserted && inserted[0] ? inserted[0].id : ''
+      const dishCount = items.reduce((s, x) => s + x.qty, 0)
       cart.clear()
       this.refresh()
-      wx.showToast({ title: '下单成功，已记账', icon: 'success' })
-      setTimeout(() => wx.switchTab({ url: '/pages/profile/profile' }), 800)
+      wx.showToast({ title: '下单成功', icon: 'success' })
+      setTimeout(() => {
+        const params = '?id=' + orderId + '&table=' + encodeURIComponent(this.data.tableNo || '') + '&count=' + dishCount + '&total=' + total
+        wx.navigateTo({ url: '/sub/order-success/order-success' + params })
+      }, 600)
     } catch (e) {
       wx.showToast({ title: '下单失败：' + (e.message || '请重试'), icon: 'none' })
     } finally {

@@ -34,7 +34,7 @@
     <view wx:if="{{recommended.length > 0}}" class="rec-list">
       <view class="rec-title">为你挑出的菜</view>
       <view class="rec-item" wx:for="{{recommended}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
-        <image class="rec-img" src="{{item.image}}" mode="aspectFill" lazy-load />
+        <image class="rec-img" src="{{item.image}}" mode="aspectFill" binderror="onImgError" data-list="recommended" data-idx="{{index}}" />
         <view class="rec-info">
           <view class="rec-name">{{item.name}}</view>
           <view class="rec-price"><text class="dec">¥</text>{{item.price}}</view>

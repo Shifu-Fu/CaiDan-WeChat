@@ -22,14 +22,16 @@
 
   <!-- 菜品网格 -->
   <view class="dish-grid" wx:if="{{filtered.length > 0}}">
-    <view class="dish-card" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="onDishTap">
-      <image class="dish-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+    <view class="dish-card {{item.soldOut?'sold-out':''}}" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="onDishTap">
+      <image class="dish-image" src="{{item.image}}" mode="aspectFill" binderror="onImgError" data-list="filtered" data-idx="{{index}}" />
+      <view wx:if="{{item.soldOut}}" class="sold-badge">今日售罄</view>
       <view class="dish-body">
         <view class="dish-name">{{item.name}}</view>
         <view class="dish-tags">{{item.ingredients.length > 0 ? '主料：' + item.ingredientsDisplay : item.category}}</view>
         <view class="dish-bottom">
           <view class="dish-price"><text class="dec">¥</text>{{item.price}}</view>
-          <view class="stepper" catchtap="noop">
+          <view wx:if="{{item.soldOut}}" class="sold-text">已售罄</view>
+          <view wx:else class="stepper" catchtap="noop">
             <view wx:if="{{item.qty > 0}}" class="step-btn minus" data-id="{{item.id}}" catchtap="onMinus">−</view>
             <text wx:if="{{item.qty > 0}}" class="step-qty">{{item.qty}}</text>
             <view class="step-btn plus" data-id="{{item.id}}" catchtap="onPlus">+</view>
