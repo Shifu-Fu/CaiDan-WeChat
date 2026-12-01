@@ -14,12 +14,14 @@ Page({
     nickName: '',
     avatarUrl: '',
     avatarData: '',
+    showUgcTools: false,   // 业主工具（上传菜品/留言）默认隐藏，管理码验证后显示
   },
 
   onShow() {
     this.setData({
       signedIn: app.globalData.signedIn,
       loginState: app.globalData.loginState || 'pending',
+      showUgcTools: !!app.globalData.showUgcTools,
     })
     // 先显示本地缓存，再从云端刷新
     const cached = profileSvc.getCached()
@@ -127,7 +129,35 @@ Page({
     }
   },
 
+  // 长按"我的订单"标题输入管理码，解锁业主工具
+  unlockOwnerTools() {
+    wx.showModal({
+      title: '业主功能',
+      content: '请输入管理码以开启菜品管理功能',
+      editable: true,
+      placeholderText: '管理码',
+      success: async (res) => {
+        if (!res.confirm || !res.content || !res.content.trim()) return
+        if (!cloudUtil.isReady()) {
+          wx.showToast({ title: '云服务未就绪，请稍后再试', icon: 'none' })
+          return
+        }
+        try {
+          const cloud = cloudUtil.getCloud()
+          const { error } = await cloud.database.rpc('admin_list_orders', { input_code: res.content.trim() })
+          if (error) throw new Error(error.message)
+          app.globalData.showUgcTools = true
+          this.setData({ showUgcTools: true })
+          wx.showToast({ title: '已开启业主功能', icon: 'success' })
+        } catch (e) {
+          wx.showToast({ title: '管理码错误', icon: 'none' })
+        }
+      },
+    })
+  },
+
   goRecognize() {
+    if (!this.data.showUgcTools) return wx.showToast({ title: '请先长按"我的订单"验证管理码', icon: 'none' })
     wx.navigateTo({ url: '/sub/recognize/recognize' })
   },
   goIngredients() {
@@ -137,6 +167,7 @@ Page({
     wx.navigateTo({ url: '/sub/admin/admin' })
   },
   goMessages() {
+    if (!this.data.showUgcTools) return wx.showToast({ title: '请先长按"我的订单"验证管理码', icon: 'none' })
     wx.navigateTo({ url: '/sub/messages/messages' })
   },
   goFavorites() {

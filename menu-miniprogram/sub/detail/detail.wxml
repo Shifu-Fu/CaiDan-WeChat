@@ -23,12 +23,12 @@
     </view>
   </view>
 
-  <!-- 评论区 -->
+  <!-- 评论区：业主管理功能，默认隐藏 -->
   <view class="comment-section">
     <view class="comment-head">
       <view class="block-title">食客评论 <text class="comment-count">{{comments.length}}</text></view>
     </view>
-    <!-- 发表评论 -->
+    <!-- 发表评论：仅业主可见（管理码解锁后） -->
     <view class="comment-compose">
       <input class="comment-author" value="{{authorName}}" bindinput="onAuthorInput" placeholder="你的称呼（选填）" />
       <input class="comment-input" value="{{commentText}}" bindinput="onCommentInput" placeholder="说说这道菜怎么样…" confirm-type="send" bindconfirm="submitComment" />

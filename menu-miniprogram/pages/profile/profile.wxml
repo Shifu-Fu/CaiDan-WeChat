@@ -12,7 +12,7 @@
 
   <!-- 功能入口 -->
   <view class="entry-grid">
-    <view class="entry-card" bindtap="goRecognize">
+    <view wx:if="{{showUgcTools}}" class="entry-card" bindtap="goRecognize">
       <text class="entry-icon">➕</text>
       <text class="entry-title">添加菜品到菜单</text>
       <text class="entry-desc">上传图片，自动识别并发布</text>
@@ -27,7 +27,7 @@
       <text class="entry-title">我的收藏</text>
       <text class="entry-desc">快速找到收藏的菜</text>
     </view>
-    <view class="entry-card" bindtap="goMessages">
+    <view wx:if="{{showUgcTools}}" class="entry-card" bindtap="goMessages">
       <text class="entry-icon">💬</text>
       <text class="entry-title">给大厨留言</text>
       <text class="entry-desc">菜品建议、想说的话告诉大厨</text>
@@ -40,7 +40,7 @@
   </view>
 
   <!-- 我的订单 -->
-  <view class="section-title">我的订单</view>
+  <view class="section-title" bindlongpress="unlockOwnerTools">我的订单</view>
   <view wx:if="{{loading}}" class="inline-loading">加载中…</view>
   <view wx:elif="{{orders.length > 0}}">
     <view class="order-card" wx:for="{{orders}}" wx:key="id">
