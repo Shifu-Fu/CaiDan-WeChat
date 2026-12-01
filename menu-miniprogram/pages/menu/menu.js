@@ -122,14 +122,14 @@ Page({
   // 分享给好友
   onShareAppMessage() {
     return {
-      title: '家常菜点单 · 192道菜随时点',
+      title: '家常菜点单',
       path: '/pages/menu/menu',
       imageUrl: '/assets/images/app-logo.jpg',
     }
   },
   onShareTimeline() {
     return {
-      title: '家常菜点单 · 192道菜随时点',
+      title: '家常菜点单',
       query: '',
       imageUrl: '/assets/images/app-logo.jpg',
     }
